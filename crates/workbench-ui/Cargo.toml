@@ -1,0 +1,10 @@
+[package]
+name = "agentos-workbench-ui"
+version = "0.1.0"
+edition = "2021"
+license = "GPL-3.0"
+description = "Reusable theme and resource display helpers for AgentOS Workbench"
+
+[dependencies]
+egui = "0.28.1"
+serde_json = "1"

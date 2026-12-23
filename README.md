@@ -20,7 +20,7 @@ The intended distribution separates the desktop workbench, the MCP service, back
 
 ## Getting started
 
-This repository currently contains the project introduction and repository configuration. The runnable source distribution and installation guide have not yet been added. There is no installation command available from this repository today.
+The repository includes a reusable Rust library in crates/workbench-ui for theme styling and resource display labels. The full desktop application and service are not included yet. Run its unit tests with cargo test --locked --manifest-path crates/workbench-ui/Cargo.toml.
 
 For future source-based development, expect to need Node.js for the service and Rust for the native desktop console. Individual virtualization backends may require additional host tools and operating system support.
 

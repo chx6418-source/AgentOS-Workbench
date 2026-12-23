@@ -20,7 +20,7 @@ AgentOS Workbench 计划将虚拟机环境准备、运行管理、图形桌面�
 
 ## 如何开始
 
-当前仓库仅包含项目介绍和仓库配置。可运行源码及安装指南尚未加入，因此暂时无法从此仓库安装运行。
+仓库已包含 crates/workbench-ui 下的 Rust 界面库，提供主题样式和资源数据显示。完整桌面应用与服务尚未加入。可使用 cargo test --locked --manifest-path crates/workbench-ui/Cargo.toml 运行该库的单元测试。
 
 后续源码开发预计需要 Node.js 和 Rust。使用具体虚拟化后端时，还需准备对应的宿主工具和系统条件。
 
