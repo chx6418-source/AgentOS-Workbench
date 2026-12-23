@@ -1,0 +1,161 @@
+{
+  "version": 1,
+  "comment": "AgentOS 镜像目录：只收录官方源 + 官方校验清单。镜像不打包进插件（插件本体保持很小），由用户选择后现场下载校验。URL/版本会随上游滚动，README 说明如何更新本目录。",
+  "entries": [
+    {
+      "id": "android-api35",
+      "backend": "android",
+      "label": "Android 15（官方 Emulator / API 35）",
+      "os": "android",
+      "kind": "emulator",
+      "arch": "x86_64",
+      "source": { "systemImage": "system-images;android-35;google_apis;x86_64", "instructionsUrl": "https://developer.android.com/studio" }
+    },
+    {
+      "id": "ios-simulator",
+      "backend": "ios",
+      "label": "iOS Simulator（远程 Mac / Xcode）",
+      "os": "ios",
+      "kind": "simulator",
+      "source": { "instructionsUrl": "https://developer.apple.com/xcode/" }
+    },
+    {
+      "id": "wsl-ubuntu-24.04",
+      "backend": "wsl",
+      "label": "Ubuntu 24.04 LTS（WSL 发行版）",
+      "os": "linux",
+      "arch": "x86_64",
+      "source": { "distro": "Ubuntu-24.04" }
+    },
+    {
+      "id": "wsl-ubuntu-22.04",
+      "backend": "wsl",
+      "label": "Ubuntu 22.04 LTS（WSL 发行版）",
+      "os": "linux",
+      "arch": "x86_64",
+      "source": { "distro": "Ubuntu-22.04" }
+    },
+    {
+      "id": "wsl-debian",
+      "backend": "wsl",
+      "label": "Debian（WSL 发行版）",
+      "os": "linux",
+      "arch": "x86_64",
+      "source": { "distro": "Debian" }
+    },
+    {
+      "id": "wsl-kali",
+      "backend": "wsl",
+      "label": "Kali Linux（WSL 发行版）",
+      "os": "linux",
+      "arch": "x86_64",
+      "source": { "distro": "kali-linux" }
+    },
+    {
+      "id": "docker-ubuntu-24.04",
+      "backend": "docker",
+      "label": "Ubuntu 24.04（容器）",
+      "os": "linux",
+      "arch": "x86_64",
+      "source": { "image": "ubuntu:24.04" }
+    },
+    {
+      "id": "docker-debian-12",
+      "backend": "docker",
+      "label": "Debian 12（容器）",
+      "os": "linux",
+      "arch": "x86_64",
+      "source": { "image": "debian:12" }
+    },
+    {
+      "id": "docker-fedora-40",
+      "backend": "docker",
+      "label": "Fedora 40（容器）",
+      "os": "linux",
+      "arch": "x86_64",
+      "source": { "image": "fedora:40" }
+    },
+    {
+      "id": "docker-archlinux",
+      "backend": "docker",
+      "label": "Arch Linux（容器）",
+      "os": "linux",
+      "arch": "x86_64",
+      "source": { "image": "archlinux" }
+    },
+    {
+      "id": "docker-alpine-3.20",
+      "backend": "docker",
+      "label": "Alpine 3.20（容器）",
+      "os": "linux",
+      "arch": "x86_64",
+      "source": { "image": "alpine:3.20" }
+    },
+    {
+      "id": "qemu-ubuntu-24.04",
+      "backend": "qemu",
+      "label": "Ubuntu 24.04 LTS（完整虚拟机，cloud-init 全自动）",
+      "os": "linux",
+      "kind": "cloud",
+      "arch": "x86_64",
+      "source": {
+        "url": "https://cloud-images.ubuntu.com/noble/current/noble-server-cloudimg-amd64.img",
+        "checksumUrl": "https://cloud-images.ubuntu.com/noble/current/SHA256SUMS",
+        "algorithm": "sha256",
+        "format": "qcow2"
+      }
+    },
+    {
+      "id": "qemu-debian-12",
+      "backend": "qemu",
+      "label": "Debian 12（完整虚拟机，cloud-init 全自动）",
+      "os": "linux",
+      "kind": "cloud",
+      "arch": "x86_64",
+      "source": {
+        "url": "https://cloud.debian.org/images/cloud/bookworm/latest/debian-12-generic-amd64.qcow2",
+        "checksumUrl": "https://cloud.debian.org/images/cloud/bookworm/latest/SHA512SUMS",
+        "algorithm": "sha512",
+        "format": "qcow2"
+      }
+    },
+    {
+      "id": "qemu-fedora-40",
+      "backend": "qemu",
+      "label": "Fedora 40 Cloud（完整虚拟机，cloud-init 全自动）",
+      "os": "linux",
+      "kind": "cloud",
+      "arch": "x86_64",
+      "source": {
+        "url": "https://download.fedoraproject.org/pub/fedora/linux/releases/40/Cloud/x86_64/images/Fedora-Cloud-Base-Generic.x86_64-40-1.14.qcow2",
+        "checksumUrl": "https://download.fedoraproject.org/pub/fedora/linux/releases/40/Cloud/x86_64/checksum",
+        "algorithm": "sha256",
+        "format": "qcow2"
+      }
+    },
+    {
+      "id": "qemu-windows-11-eval",
+      "backend": "qemu",
+      "label": "Windows 11 评估版（引导式：用户自备官方 ISO）",
+      "os": "windows",
+      "kind": "guided",
+      "arch": "x86_64",
+      "source": {
+        "guided": true,
+        "instructionsUrl": "https://www.microsoft.com/software-download/windows11"
+      }
+    },
+    {
+      "id": "qemu-windows-10-eval",
+      "backend": "qemu",
+      "label": "Windows 10 评估版（引导式：用户自备官方 ISO）",
+      "os": "windows",
+      "kind": "guided",
+      "arch": "x86_64",
+      "source": {
+        "guided": true,
+        "instructionsUrl": "https://www.microsoft.com/software-download/windows10"
+      }
+    }
+  ]
+}

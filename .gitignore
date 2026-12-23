@@ -29,3 +29,12 @@ __pycache__/
 *.tmp
 .DS_Store
 Thumbs.db
+
+# Built release artifacts and bundled third-party installers
+# The source tree keeps vendor documentation and license notices only.
+plugin/AgentOSConsole.exe
+plugin/SHA256SUMS
+plugin/vendor/**/*.exe
+plugin/vendor/**/*.msi
+plugin/vendor/**/*.sys
+plugin/vendor/**/*.cat

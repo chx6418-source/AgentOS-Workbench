@@ -1,0 +1,15 @@
+{
+  "name": "cetamesh-agentos-plugin",
+  "version": "2.0.0",
+  "private": true,
+  "type": "module",
+  "description": "AgentOS —— 给 agent 的沙箱电脑（WSL2 / Docker / QEMU 三后端），零依赖 MCP 插件，CetaMesh Desktop 与任何 MCP 客户端均可调用",
+  "license": "GPL-3.0",
+  "engines": {
+    "node": ">=18"
+  },
+  "scripts": {
+    "test": "node test/run.mjs",
+    "install-plugin": "node install.mjs --target all"
+  }
+}

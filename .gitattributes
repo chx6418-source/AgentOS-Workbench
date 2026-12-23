@@ -1,0 +1,3 @@
+# Keep text files normalized to LF, including on Windows checkouts.
+# Binary assets are detected automatically; release binaries are excluded by .gitignore.
+* text=auto eol=lf

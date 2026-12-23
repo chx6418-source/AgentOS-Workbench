@@ -1,0 +1,18 @@
+{
+  "id": "agentos",
+  "name": "AgentOS",
+  "version": "2.0.0",
+  "entry": "server/index.mjs",
+  "compatibility": {
+    "cetamesh": ">=0.1.0"
+  },
+  "permissions": [
+    "network",
+    "filesystem.read",
+    "filesystem.write",
+    "shell",
+    "tasks"
+  ],
+  "description": "独立 MCP 沙箱电脑与原生工作台，支持 Docker、QEMU、Linux 图形桌面和 Windows 安装。CetaMesh 原生 System Host 集成仍需单独的 Core Loader 与 Broker 适配及验收。",
+  "license": "GPL-3.0-only"
+}

@@ -1,0 +1,54 @@
+{
+  "schemaVersion": "cetamesh.system-host.proposal.v1",
+  "id": "org.cetamesh.agentos",
+  "name": "AgentOS",
+  "version": "2.0.0",
+  "category": "agent-os",
+  "kind": "isolated-system-host",
+  "status": "proposal-requires-host-loader",
+  "description": "Agent-controllable guest computers using isolated Docker or QEMU environments; WSL remains trusted-development-only.",
+  "license": "GPL-3.0-only",
+  "managed": {
+    "protocol": "cetamesh.agentos.managed.v1",
+    "entry": "server/managed/stdio.mjs",
+    "contract": "contracts/agentos-managed-v1.json",
+    "runtime": "node >=22.13.0",
+    "startup": "trusted-core-launcher-only",
+    "requires": ["CETAMESH_AGENTOS_MANAGED_HOME", "CETAMESH_AGENTOS_SESSION_KEY"],
+    "defaultEnabled": false,
+    "supportedBackends": ["docker", "qemu"],
+    "blockedUntil": "CetaMesh Desktop System Host Loader and Broker adapter are installed and verified"
+  },
+  "standalone": {
+    "transport": "mcp-stdio",
+    "entry": "server/index.mjs",
+    "runtime": "node >=18.0.0",
+    "allowUnmanagedRootByDefault": false,
+    "enableRootEnvironmentVariable": "AGENTOS_UNMANAGED_ALLOW_ROOT"
+  },
+  "capabilities": [
+    { "id": "agentos.backend.list", "effect": "read" },
+    { "id": "agentos.env.list", "effect": "read" },
+    { "id": "agentos.env.status", "effect": "read" },
+    { "id": "agentos.env.create", "effect": "non-idempotent", "approval": "task-profile" },
+    { "id": "agentos.env.start", "effect": "conditional-write", "approval": "task-profile" },
+    { "id": "agentos.env.stop", "effect": "conditional-write", "approval": "task-profile" },
+    { "id": "agentos.env.delete", "effect": "destructive", "approval": "separate-owner" },
+    { "id": "agentos.exec", "effect": "unknown", "approval": "task-profile" },
+    { "id": "agentos.file.read", "effect": "read" },
+    { "id": "agentos.file.write", "effect": "unknown", "approval": "task-profile" },
+    { "id": "agentos.snapshot.create", "effect": "non-idempotent", "approval": "task-profile" },
+    { "id": "agentos.snapshot.restore", "effect": "destructive", "approval": "separate-owner" },
+    { "id": "agentos.snapshot.list", "effect": "read" },
+    { "id": "agentos.env.logs", "effect": "read" },
+    { "id": "agentos.env.attach", "effect": "conditional-write", "approval": "task-profile" }
+  ],
+  "security": {
+    "cannotLoadWithExtensionV1": true,
+    "coreTrustBoundary": "All Actor, Task, Scope, approval and capability decisions remain in CetaMesh Core.",
+    "modelSuppliedConfirmationIsApproval": false,
+    "managedAndStandaloneDataSeparated": true,
+    "defaultNetwork": "none",
+    "deletePreservesUnknownAndUnownedResources": true
+  }
+}

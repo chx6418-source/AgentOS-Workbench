@@ -1,0 +1,8 @@
+{
+  "schemaVersion": "cetamesh.plugin-category.proposal.v1",
+  "status": "proposed-category-mapping",
+  "categoryId": "agent-os",
+  "categoryLabel": "Agent OS / 沙箱系统宿主",
+  "kind": "system-host",
+  "notes": "CetaMesh 17 类插件正式 taxonomy 需要由 Core/插件中心映射批准；此文件不证明当前 Extension v1 已支持该类别。"
+}

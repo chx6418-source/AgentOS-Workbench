@@ -1,0 +1,35 @@
+[package]
+name = "agentos-console"
+version = "2.0.0"
+edition = "2021"
+description = "AgentOS 原生控制台（CetaMesh 插件）——egui 原生窗口，连接本地 Node 引擎"
+license = "GPL-3.0"
+
+[dependencies]
+eframe = { version = "0.28.1", default-features = false, features = ["glow", "default_fonts"] }
+egui = "0.28.1"
+ureq = "2"
+serde_json = "1"
+base64 = "0.22"
+image = { version = "0.25", default-features = false, features = ["png"] }
+
+[target.'cfg(windows)'.dependencies]
+raw-window-handle = "0.6.2"
+windows-sys = { version = "0.52.0", features = ["Win32_Foundation", "Win32_Graphics_Dwm", "Win32_System_SystemInformation", "Win32_UI_Shell", "Win32_UI_HiDpi", "Win32_UI_WindowsAndMessaging"] }
+
+[features]
+default = ["accessibility"]
+accessibility = ["eframe/accesskit"]
+
+[[bin]]
+name = "AgentOSConsole"
+path = "src/main.rs"
+
+[profile.release]
+opt-level = "z"
+lto = true
+strip = true
+panic = "abort"
+
+[package.metadata.notes]
+design = "视觉对齐 CetaMesh 当前暖纸与鼠尾草绿主题；原生四页工作台与后台安装任务"

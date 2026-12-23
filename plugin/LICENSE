@@ -1,0 +1,9 @@
+SPDX-License-Identifier: GPL-3.0-only
+
+AgentOS 源包沿用上游 package.json 声明的 GPL-3.0 许可。
+GNU General Public License, version 3:
+https://www.gnu.org/licenses/gpl-3.0.html
+
+注意：此文件不是对上游源码著作权、第三方依赖或预编译 Windows
+AgentOSConsole.exe 的授权来源已完成审计的声明。正式公开发布前，
+须由插件作者核实许可归属、包含许可证全文及第三方 NOTICE。
